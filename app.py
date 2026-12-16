@@ -22,9 +22,19 @@ if "result" not in st.session_state:
 if "last_genre" not in st.session_state:
     st.session_state.last_genre = "Fantasy"
 
+def go_to_story_studio():
+    st.session_state["workspace_page"] = "Story Studio"
+
+
 with st.sidebar:
     st.title("📚 StorySpinner")
-    page = st.radio("Workspace", ["Home", "Story Studio", "Character Builder", "World Builder", "Plot Generator", "Writing Assistant", "My Library"])
+    page = st.radio(
+        "Workspace",
+        ["Home", "Story Studio", "Character Builder",
+         "World Builder", "Plot Generator",
+         "Writing Assistant", "My Library"],
+        key="workspace_page"
+    )
     st.divider()
     st.caption("Powered by Google Gemini")
     st.caption("Your stories are stored in this app's SQLite database.")
@@ -37,9 +47,11 @@ if page == "Home":
     c.metric("Storage", "SQLite")
     st.subheader("Create something original")
     st.write("Generate stories, design characters and fictional worlds, explore plot twists, and refine your writing in one place.")
-    if st.button("Open Story Studio", type="primary"):
-        st.session_state.home_go = True
-        st.rerun()
+    st.button(
+    "Open Story Studio",
+    type="primary",
+    on_click=go_to_story_studio
+    )
     st.info("Start with Story Studio in the sidebar. Save any generated story to My Library.")
 
 elif page == "Story Studio":
